@@ -1,0 +1,22 @@
+package com.krachel.fahd.transactionservice.agents;
+
+import com.krachel.fahd.transactionservice.entities.Transaction;
+import com.krachel.fahd.transactionservice.repository.TransactionRepository;
+import dev.langchain4j.agent.tool.Tool;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+
+@Component
+public class TransacionAITools {
+    private TransactionRepository transactionRepository;
+
+    public TransacionAITools(TransactionRepository transactionRepository) {
+        this.transactionRepository = transactionRepository;
+    }
+    @Tool("Get All Transactions")
+    public List<Transaction> getAllTransactions(){
+        return transactionRepository.findAll();
+    }
+}
+
