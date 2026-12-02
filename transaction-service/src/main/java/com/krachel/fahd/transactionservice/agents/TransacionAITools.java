@@ -18,5 +18,9 @@ public class TransacionAITools {
     public List<Transaction> getAllTransactions(){
         return transactionRepository.findAll();
     }
+    @Tool("Get All Transactions By Account ID")
+    public List<Transaction> getAllTransactionsByAccountId(long accountId){
+        return transactionRepository.findByAccountId(accountId);
+    }
 }
 
