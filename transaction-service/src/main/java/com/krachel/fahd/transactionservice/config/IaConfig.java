@@ -1,6 +1,9 @@
 package com.krachel.fahd.transactionservice.config;
 
+import dev.langchain4j.data.document.Document;
+import dev.langchain4j.data.document.DocumentParser;
 import dev.langchain4j.data.document.loader.FileSystemDocumentLoader;
+import dev.langchain4j.data.document.parser.apache.pdfbox.ApachePdfBoxDocumentParser;
 import dev.langchain4j.data.document.splitter.DocumentSplitters;
 import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.memory.chat.ChatMemoryProvider;
@@ -43,7 +46,7 @@ public class IaConfig {
             Tokenizer tokenizer,
             @Value("classpath:/docs/Knowledge_Base.pdf") Resource pdfResource){
         return args -> {
-
+            // lire le pdf mais comme .txt car il ne contient pas parseur PDF
             var doc = FileSystemDocumentLoader.loadDocument(pdfResource.getFile().toPath());
 
             var ingestor = EmbeddingStoreIngestor.builder()
@@ -51,8 +54,11 @@ public class IaConfig {
                     .embeddingModel(embeddingModel)
                     .embeddingStore(embeddingStore)
                     .build();
+            // declaration du parseur PDF de LangChain4j. Il s'appuie sur la bibliothèque Apache PDFBox
+            DocumentParser parser = new ApachePdfBoxDocumentParser();
+            Document document = parser.parse(pdfResource.getInputStream());
 
-            ingestor.ingest(doc);
+            ingestor.ingest(document);
 
         };
 
