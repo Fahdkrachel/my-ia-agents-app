@@ -53,13 +53,17 @@ public class IaConfig {
     }
 
     @Bean
-    ContentRetriever contentRetriever(EmbeddingModel embeddingModel, EmbeddingStore<TextSegment> embeddingStore){
+    ContentRetriever contentRetriever(
+            EmbeddingModel embeddingModel, // Modèle qui transforme la question de l'utilisateur en embedding
+            EmbeddingStore<TextSegment> embeddingStore) { // Vector Store contenant les embeddings des chunks
 
-        return EmbeddingStoreContentRetriever.builder()
-                .embeddingModel(embeddingModel)
-                .embeddingStore(embeddingStore)
-                .maxResults(2)
-                .minScore(0.6)
-                .build();
+        return EmbeddingStoreContentRetriever.builder() // Crée un Retriever pour rechercher les chunks pertinents
+                .embeddingModel(embeddingModel) // Définit le modèle utilisé pour vectoriser la question
+                .embeddingStore(embeddingStore) // Définit le Vector Store dans lequel effectuer la recherche
+                .maxResults(2) // Retourne au maximum les 2 chunks les plus pertinents
+                .minScore(0.6) // Ignore les chunks dont le score de similarité est inférieur à 0.6
+                .build(); // Construit et retourne le Retriever configuré
     }
+
+
 }
