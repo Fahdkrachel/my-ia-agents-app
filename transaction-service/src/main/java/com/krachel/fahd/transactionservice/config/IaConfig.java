@@ -6,7 +6,9 @@ import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.memory.chat.ChatMemoryProvider;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.Tokenizer;
+import dev.langchain4j.model.chat.ChatLanguageModel;
 import dev.langchain4j.model.embedding.EmbeddingModel;
+import dev.langchain4j.model.embedding.onnx.allminilml6v2.AllMiniLmL6V2EmbeddingModel;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
 import dev.langchain4j.store.embedding.EmbeddingStore;
@@ -26,11 +28,16 @@ public class IaConfig {
                 .withMaxMessages(10);
     }
     @Bean
+    EmbeddingModel embeddingModel() {
+        return new AllMiniLmL6V2EmbeddingModel();
+    }
+    @Bean
     EmbeddingStore<TextSegment> embeddingStore(EmbeddingModel embeddingModel){
         return new InMemoryEmbeddingStore<>();
     }
     @Bean
     ApplicationRunner loadDocumentToVectorStore(
+
             EmbeddingModel embeddingModel,
             EmbeddingStore<TextSegment> embeddingStore,
             Tokenizer tokenizer,
